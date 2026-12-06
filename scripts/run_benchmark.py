@@ -59,16 +59,24 @@ def main() -> None:
     args = parser.parse_args()
 
     gt_path = args.corpus_dir / "ground_truth.json"
-    if not gt_path.exists():
-        raise FileNotFoundError(
-            f"Missing ground_truth.json at {gt_path}. Run scripts/generate_mock_corpus.py first."
+    gt_by_filename: dict[str, list[dict[str, Any]]] | None = None
+    if gt_path.exists():
+        gt_payload = json.loads(gt_path.read_text(encoding="utf-8"))
+        gt_by_filename = {
+            entry["filename"]: entry["ground_truth"] for entry in gt_payload["documents"]
+        }
+        doc_paths = [args.corpus_dir / entry["filename"] for entry in gt_payload["documents"]]
+    else:
+        supported_ext = {".pdf", ".docx", ".txt", ".md"}
+        doc_paths = sorted(
+            p
+            for p in args.corpus_dir.iterdir()
+            if p.is_file() and p.suffix.lower() in supported_ext
         )
-
-    gt_payload = json.loads(gt_path.read_text(encoding="utf-8"))
-    gt_by_filename: dict[str, list[dict[str, Any]]] = {
-        entry["filename"]: entry["ground_truth"] for entry in gt_payload["documents"]
-    }
-    doc_paths = [args.corpus_dir / entry["filename"] for entry in gt_payload["documents"]]
+        if not doc_paths:
+            raise FileNotFoundError(
+                f"No ground_truth.json and no supported documents (.pdf/.docx/.txt/.md) found in {args.corpus_dir}."
+            )
 
     if args.mode == "mock":
         backend = MockLocalLLMBackend()

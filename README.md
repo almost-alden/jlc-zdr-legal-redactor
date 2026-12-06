@@ -63,12 +63,13 @@ jlc-zdr-legal-redactor/
 │       └── local_llm.py             # ZDREgressGuard, Qwen 4-bit/vLLM backends, CPU Mock backend
 ├── scripts/
 │   ├── generate_mock_corpus.py      # Generates 10 synthetic legal docs + aligned ground_truth.json
-│   └── run_benchmark.py             # CLI batch benchmark with checkpointing & audit verification
+│   ├── fetch_edgar_contracts.py     # Pre-stages public SEC EDGAR EX-10/EX-2 contracts for stress tests
+│   └── run_benchmark.py             # CLI batch benchmark (labeled or unlabeled folders) + audit verification
 ├── data/
 │   └── mock_corpus/                 # 10 completely synthetic PDF/DOCX/TXT legal documents + ground truth
 ├── notebooks/
-│   └── 01_colab_ultra_zdr_redactor.ipynb  # Colab Ultra (L4/A100), Drive checkpoints & Gradio demo
-├── tests/                           # CPU-runnable pytest suite (17 unit & e2e tests)
+│   └── 01_colab_ultra_zdr_redactor.ipynb  # Colab Ultra (L4/A100/T4), Drive checkpoints & Gradio demo
+├── tests/                           # CPU-runnable pytest suite (22 unit & e2e tests)
 ├── requirements.txt                 # Local CPU dependencies
 ├── requirements-colab.txt           # Colab Ultra GPU + Presidio + Gradio dependencies
 └── pyproject.toml
@@ -76,13 +77,14 @@ jlc-zdr-legal-redactor/
 
 ---
 
-## Google Colab Ultra Setup (L4 / A100 & 24-Hour Checkpointing)
+## Google Colab Ultra Setup (L4 / A100 / T4 & 24-Hour Checkpointing)
 
-1. Open `notebooks/01_colab_ultra_zdr_redactor.ipynb` in **Google Colab Ultra** (`Runtime -> Change runtime type -> L4 GPU or A100 GPU`).
-2. Update `REPO_URL` in Cell 2 to point to your GitHub fork/repository and run Cells 1–6 sequentially:
-   - **Auto-selected models**: `A100` -> `Qwen/Qwen2.5-14B-Instruct` (4-bit NF4); `L4`/`T4` -> `Qwen/Qwen2.5-7B-Instruct` (4-bit NF4); CPU -> `MockLocalLLMBackend`.
+1. Open `notebooks/01_colab_ultra_zdr_redactor.ipynb` in **Google Colab Ultra** (`Runtime -> Change runtime type -> L4 GPU, A100 GPU, or T4 GPU`).
+2. Run Cells 1–6 sequentially:
+   - **Auto-selected models**: `A100` -> `Qwen/Qwen2.5-14B-Instruct` (4-bit NF4, bfloat16); `L4` -> `Qwen/Qwen2.5-7B-Instruct` (4-bit NF4, bfloat16); `T4` -> `Qwen/Qwen2.5-7B-Instruct` (4-bit NF4, float16); CPU -> `MockLocalLLMBackend`.
    - **24-hour resilience**: Cell 3 mounts Google Drive (`/content/drive/MyDrive/jlc_zdr_redactor_runs`) and flushes `checkpoint.json` atomically (`os.replace`) every `CHECKPOINT_EVERY_N` documents so interrupted background runs resume cleanly.
    - **Pre-staging & Air-Gap**: Cell 4 downloads model weights into local Hugging Face cache first, then enables `ZDR_STRICT_MODE=true` and verifies `ZDREgressViolationError` blocks outbound HTTP/DNS calls.
+   - **Optional Real-Contract Stress Test (Cell 5B)**: Flip `FETCH_EDGAR_STRESS_TEST = True` to pull 5 public SEC EDGAR `EX-10` / `EX-2` corporate agreements (`data/sec_edgar_corpus/`) before running Cell 6.
 3. Run Cell 7 to launch the **Interactive Gradio Workbench** for live 15-minute CIO / General Counsel demos.
 
 ---
@@ -104,6 +106,10 @@ python scripts/generate_mock_corpus.py
 
 # 3. Run the CLI batch benchmark with atomic checkpointing & audit verification
 python scripts/run_benchmark.py --mode mock --output-dir runs/local_check
+
+# 4. (Optional) Pre-stage 5 public SEC EDGAR EX-10/EX-2 contracts & benchmark unlabeled PDFs
+python scripts/fetch_edgar_contracts.py --limit 5 --max-pages 12
+python scripts/run_benchmark.py --corpus-dir data/sec_edgar_corpus --mode mock --output-dir runs/edgar_check
 ```
 
 ---

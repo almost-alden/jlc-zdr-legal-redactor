@@ -24,6 +24,7 @@ build/
 # Runtime outputs & Google Drive checkpoints
 runs/
 checkpoints/
+data/sec_edgar_corpus/
 *.redacted.pdf
 *.redacted.md
 audit_log.jsonl
