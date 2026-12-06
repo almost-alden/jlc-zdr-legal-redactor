@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jlc-zdr-legal-redactor"
+version = "0.1.0"
+description = "Zero-Trust, Zero-Data-Retention (ZDR) Legal Document Redaction & Audit Pipeline for Google Colab Ultra"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "JLC Legal AI Innovation" }
+]
+keywords = ["legal-tech", "redaction", "zero-data-retention", "zdr", "presidio", "qwen", "colab", "audit-log"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Legal Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+]
+dependencies = [
+    "pydantic>=2.7.0",
+    "pymupdf>=1.24.0",
+    "python-docx>=1.1.0",
+]
+
+[project.optional-dependencies]
+ner = [
+    "presidio-analyzer>=2.2.355",
+    "spacy>=3.7.0",
+]
+gpu = [
+    "torch>=2.3.0",
+    "transformers>=4.46.0",
+    "bitsandbytes>=0.44.0",
+    "accelerate>=1.0.0",
+    "gradio>=4.44.0",
+    "pandas>=2.2.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"

@@ -1,0 +1,1298 @@
+{
+  "corpus_name": "jlc-zdr-synthetic-legal-v1",
+  "document_count": 10,
+  "documents": [
+    {
+      "filename": "01_commercial_lease_meridian_tower.pdf",
+      "format": "pdf",
+      "doc_type": "Commercial Lease",
+      "document_id": "01_commercial_lease_meridian_tower",
+      "doc_sha256": "5cb085d9ff36795b6ea1f9c584133f76c669aef483d5dce1e49c2e86eb1259d2",
+      "page_count": 2,
+      "ground_truth": [
+        {
+          "text": "PRIVILEGED & CONFIDENTIAL",
+          "category": "PRIVILEGE_MARKER",
+          "start": 80,
+          "end": 105,
+          "page": 1,
+          "line": 3
+        },
+        {
+          "text": "MTR-2026-4101",
+          "category": "MATTER_ID",
+          "start": 118,
+          "end": 131,
+          "page": 1,
+          "line": 4
+        },
+        {
+          "text": "January 15, 2026",
+          "category": "DATE",
+          "start": 148,
+          "end": 164,
+          "page": 1,
+          "line": 5
+        },
+        {
+          "text": "Meridian Tower Properties LLC",
+          "category": "CLIENT_IDENTITY",
+          "start": 199,
+          "end": 228,
+          "page": 1,
+          "line": 7
+        },
+        {
+          "text": "84-2910445",
+          "category": "EIN",
+          "start": 246,
+          "end": 256,
+          "page": 1,
+          "line": 8
+        },
+        {
+          "text": "450 Lexington Avenue, Suite 1400",
+          "category": "STREET_ADDRESS",
+          "start": 282,
+          "end": 314,
+          "page": 1,
+          "line": 9
+        },
+        {
+          "text": "Cascade Cloud Partners",
+          "category": "CLIENT_IDENTITY",
+          "start": 323,
+          "end": 345,
+          "page": 1,
+          "line": 10
+        },
+        {
+          "text": "901-00-4412",
+          "category": "SSN",
+          "start": 368,
+          "end": 379,
+          "page": 1,
+          "line": 11
+        },
+        {
+          "text": "leasing.legal@cascade-synth.example",
+          "category": "EMAIL",
+          "start": 402,
+          "end": 437,
+          "page": 1,
+          "line": 12
+        },
+        {
+          "text": "(555) 014-2280",
+          "category": "PHONE",
+          "start": 460,
+          "end": 474,
+          "page": 1,
+          "line": 13
+        },
+        {
+          "text": "$1,850,000",
+          "category": "DEAL_DOLLAR_AMOUNT",
+          "start": 549,
+          "end": 559,
+          "page": 1,
+          "line": 15
+        },
+        {
+          "text": "$450,000",
+          "category": "DEAL_DOLLAR_AMOUNT",
+          "start": 632,
+          "end": 640,
+          "page": 1,
+          "line": 16
+        },
+        {
+          "text": "021000021",
+          "category": "ROUTING_NUMBER",
+          "start": 724,
+          "end": 733,
+          "page": 2,
+          "line": 19
+        },
+        {
+          "text": "88401922014",
+          "category": "BANK_ACCOUNT",
+          "start": 754,
+          "end": 765,
+          "page": 2,
+          "line": 20
+        },
+        {
+          "text": "treasury@meridian-synth.example",
+          "category": "EMAIL",
+          "start": 796,
+          "end": 827,
+          "page": 2,
+          "line": 21
+        },
+        {
+          "text": "OCG Exception: Outside real estate counsel may bill senior partner time above cap for environmental zoning variance filings.",
+          "category": "OCG_EXCEPTION",
+          "start": 865,
+          "end": 989,
+          "page": 2,
+          "line": 23
+        },
+        {
+          "text": "March 01, 2026",
+          "category": "DATE",
+          "start": 1009,
+          "end": 1023,
+          "page": 2,
+          "line": 24
+        }
+      ]
+    },
+    {
+      "filename": "02_commercial_lease_harborview_retail.docx",
+      "format": "docx",
+      "doc_type": "Commercial Lease Amendment",
+      "document_id": "02_commercial_lease_harborview_retail",
+      "doc_sha256": "a8ed0975a5cc9c8e0d0f230e0de725411e846c00ca1122a4ace6f60b38041f50",
+      "page_count": 2,
+      "ground_truth": [
+        {
+          "text": "ATTORNEY-CLIENT PRIVILEGED & CONFIDENTIAL",
+          "category": "PRIVILEGE_MARKER",
+          "start": 78,
+          "end": 119,
+          "page": 1,
+          "line": 3
+        },
+        {
+          "text": "MTR-2026-4102",
+          "category": "MATTER_ID",
+          "start": 131,
+          "end": 144,
+          "page": 1,
+          "line": 4
+        },
+        {
+          "text": "February 10, 2026",
+          "category": "DATE",
+          "start": 161,
+          "end": 178,
+          "page": 1,
+          "line": 5
+        },
+        {
+          "text": "Harborview Plaza Holdings",
+          "category": "CLIENT_IDENTITY",
+          "start": 187,
+          "end": 212,
+          "page": 1,
+          "line": 6
+        },
+        {
+          "text": "Pacific Roasters Inc.",
+          "category": "CLIENT_IDENTITY",
+          "start": 221,
+          "end": 242,
+          "page": 1,
+          "line": 7
+        },
+        {
+          "text": "73-9182041",
+          "category": "EIN",
+          "start": 256,
+          "end": 266,
+          "page": 1,
+          "line": 8
+        },
+        {
+          "text": "780 Embarcadero Boulevard, Suite 210",
+          "category": "STREET_ADDRESS",
+          "start": 277,
+          "end": 313,
+          "page": 1,
+          "line": 9
+        },
+        {
+          "text": "counsel@pacificroast-synth.example",
+          "category": "EMAIL",
+          "start": 340,
+          "end": 374,
+          "page": 1,
+          "line": 10
+        },
+        {
+          "text": "555-019-3310",
+          "category": "PHONE",
+          "start": 386,
+          "end": 398,
+          "page": 1,
+          "line": 11
+        },
+        {
+          "text": "$625,000",
+          "category": "DEAL_DOLLAR_AMOUNT",
+          "start": 429,
+          "end": 437,
+          "page": 1,
+          "line": 12
+        },
+        {
+          "text": "$980,000",
+          "category": "DEAL_DOLLAR_AMOUNT",
+          "start": 464,
+          "end": 472,
+          "page": 1,
+          "line": 13
+        },
+        {
+          "text": "121000358",
+          "category": "ROUTING_NUMBER",
+          "start": 545,
+          "end": 554,
+          "page": 2,
+          "line": 16
+        },
+        {
+          "text": "4401928371",
+          "category": "BANK_ACCOUNT",
+          "start": 571,
+          "end": 581,
+          "page": 2,
+          "line": 17
+        },
+        {
+          "text": "Billing Carve-Out: Local municipal permitting hours are excluded from fixed fee lease review scope.",
+          "category": "OCG_EXCEPTION",
+          "start": 582,
+          "end": 681,
+          "page": 2,
+          "line": 18
+        },
+        {
+          "text": "2027-06-30",
+          "category": "DATE",
+          "start": 707,
+          "end": 717,
+          "page": 2,
+          "line": 19
+        }
+      ]
+    },
+    {
+      "filename": "03_mutual_nda_vanguard_helios.pdf",
+      "format": "pdf",
+      "doc_type": "Mutual NDA",
+      "document_id": "03_mutual_nda_vanguard_helios",
+      "doc_sha256": "7b17adf936fbf42bae77ba31c06257a13e6f7cf7578c827d9d95d2e56bca551f",
+      "page_count": 2,
+      "ground_truth": [
+        {
+          "text": "PRIVILEGED AND CONFIDENTIAL",
+          "category": "PRIVILEGE_MARKER",
+          "start": 78,
+          "end": 105,
+          "page": 1,
+          "line": 3
+        },
+        {
+          "text": "ENG-2026-5501",
+          "category": "MATTER_ID",
+          "start": 122,
+          "end": 135,
+          "page": 1,
+          "line": 4
+        },
+        {
+          "text": "April 02, 2026",
+          "category": "DATE",
+          "start": 143,
+          "end": 157,
+          "page": 1,
+          "line": 5
+        },
+        {
+          "text": "Vanguard Robotics Inc.",
+          "category": "CLIENT_IDENTITY",
+          "start": 203,
+          "end": 225,
+          "page": 1,
+          "line": 7
+        },
+        {
+          "text": "91-4402819",
+          "category": "EIN",
+          "start": 239,
+          "end": 249,
+          "page": 1,
+          "line": 8
+        },
+        {
+          "text": "1200 Sand Hill Road, Suite 300",
+          "category": "STREET_ADDRESS",
+          "start": 267,
+          "end": 297,
+          "page": 1,
+          "line": 9
+        },
+        {
+          "text": "Helios Semiconductor Holdings",
+          "category": "CLIENT_IDENTITY",
+          "start": 307,
+          "end": 336,
+          "page": 1,
+          "line": 10
+        },
+        {
+          "text": "Project Helios",
+          "category": "CLIENT_IDENTITY",
+          "start": 359,
+          "end": 373,
+          "page": 1,
+          "line": 11
+        },
+        {
+          "text": "gc@vanguard-synth.example",
+          "category": "EMAIL",
+          "start": 388,
+          "end": 413,
+          "page": 1,
+          "line": 12
+        },
+        {
+          "text": "+1-555-018-4400",
+          "category": "PHONE",
+          "start": 428,
+          "end": 443,
+          "page": 1,
+          "line": 13
+        },
+        {
+          "text": "$5,000,000",
+          "category": "DEAL_DOLLAR_AMOUNT",
+          "start": 546,
+          "end": 556,
+          "page": 2,
+          "line": 16
+        },
+        {
+          "text": "Counsel Mental Impression: Counterparty board sensitivity around chiplet yield telemetry requires tight clean-team ring-fencing.",
+          "category": "PRIVILEGE_MARKER",
+          "start": 557,
+          "end": 685,
+          "page": 2,
+          "line": 17
+        },
+        {
+          "text": "ip.desk@helios-synth.example",
+          "category": "EMAIL",
+          "start": 711,
+          "end": 739,
+          "page": 2,
+          "line": 18
+        },
+        {
+          "text": "2028-04-02",
+          "category": "DATE",
+          "start": 757,
+          "end": 767,
+          "page": 2,
+          "line": 19
+        }
+      ]
+    },
+    {
+      "filename": "04_unilateral_nda_biotech_licensing.txt",
+      "format": "txt",
+      "doc_type": "Unilateral NDA",
+      "document_id": "04_unilateral_nda_biotech_licensing",
+      "doc_sha256": "7c145702d284c7d9ff47e061b515097b347540859aecb03c00b135e6fe90fdb1",
+      "page_count": 2,
+      "ground_truth": [
+        {
+          "text": "ATTORNEY WORK PRODUCT",
+          "category": "PRIVILEGE_MARKER",
+          "start": 108,
+          "end": 129,
+          "page": 1,
+          "line": 3
+        },
+        {
+          "text": "FIL-2026-7712",
+          "category": "MATTER_ID",
+          "start": 140,
+          "end": 153,
+          "page": 1,
+          "line": 4
+        },
+        {
+          "text": "May 18, 2026",
+          "category": "DATE",
+          "start": 170,
+          "end": 182,
+          "page": 1,
+          "line": 5
+        },
+        {
+          "text": "Aethelgard BioSciences",
+          "category": "CLIENT_IDENTITY",
+          "start": 203,
+          "end": 225,
+          "page": 1,
+          "line": 7
+        },
+        {
+          "text": "52-8812034",
+          "category": "EIN",
+          "start": 234,
+          "end": 244,
+          "page": 1,
+          "line": 8
+        },
+        {
+          "text": "902-00-7183",
+          "category": "SSN",
+          "start": 269,
+          "end": 280,
+          "page": 1,
+          "line": 9
+        },
+        {
+          "text": "310 Kendall Square Plaza, Suite 900",
+          "category": "STREET_ADDRESS",
+          "start": 295,
+          "end": 330,
+          "page": 1,
+          "line": 10
+        },
+        {
+          "text": "Summit Pharma Partners",
+          "category": "CLIENT_IDENTITY",
+          "start": 349,
+          "end": 371,
+          "page": 1,
+          "line": 11
+        },
+        {
+          "text": "Project Helix",
+          "category": "CLIENT_IDENTITY",
+          "start": 393,
+          "end": 406,
+          "page": 1,
+          "line": 12
+        },
+        {
+          "text": "licensing@aethelgard-synth.example",
+          "category": "EMAIL",
+          "start": 427,
+          "end": 461,
+          "page": 1,
+          "line": 13
+        },
+        {
+          "text": "(555) 012-7745",
+          "category": "PHONE",
+          "start": 469,
+          "end": 483,
+          "page": 1,
+          "line": 14
+        },
+        {
+          "text": "$35,000,000",
+          "category": "DEAL_DOLLAR_AMOUNT",
+          "start": 549,
+          "end": 560,
+          "page": 2,
+          "line": 16
+        },
+        {
+          "text": "$2,250,000",
+          "category": "DEAL_DOLLAR_AMOUNT",
+          "start": 593,
+          "end": 603,
+          "page": 2,
+          "line": 17
+        },
+        {
+          "text": "OCG Exception: Patent prosecution specialists may apply blended partner rates during freedom-to-operate diligence.",
+          "category": "OCG_EXCEPTION",
+          "start": 604,
+          "end": 718,
+          "page": 2,
+          "line": 18
+        },
+        {
+          "text": "11/30/2026",
+          "category": "DATE",
+          "start": 739,
+          "end": 749,
+          "page": 2,
+          "line": 19
+        }
+      ]
+    },
+    {
+      "filename": "05_ma_term_sheet_project_titan.pdf",
+      "format": "pdf",
+      "doc_type": "M&A Term Sheet",
+      "document_id": "05_ma_term_sheet_project_titan",
+      "doc_sha256": "4a47e650b044a838d3e111c32f1cf9185ed6c23946e6dbf2250adef1226c3a61",
+      "page_count": 2,
+      "ground_truth": [
+        {
+          "text": "ATTORNEY-CLIENT PRIVILEGED // WORK PRODUCT",
+          "category": "PRIVILEGE_MARKER",
+          "start": 93,
+          "end": 135,
+          "page": 1,
+          "line": 3
+        },
+        {
+          "text": "MTR-2026-9001",
+          "category": "MATTER_ID",
+          "start": 160,
+          "end": 173,
+          "page": 1,
+          "line": 4
+        },
+        {
+          "text": "June 08, 2026",
+          "category": "DATE",
+          "start": 191,
+          "end": 204,
+          "page": 1,
+          "line": 5
+        },
+        {
+          "text": "Project Titan",
+          "category": "CLIENT_IDENTITY",
+          "start": 239,
+          "end": 252,
+          "page": 1,
+          "line": 7
+        },
+        {
+          "text": "Ironclad Capital Partners",
+          "category": "CLIENT_IDENTITY",
+          "start": 263,
+          "end": 288,
+          "page": 1,
+          "line": 8
+        },
+        {
+          "text": "38-7719204",
+          "category": "EIN",
+          "start": 304,
+          "end": 314,
+          "page": 1,
+          "line": 9
+        },
+        {
+          "text": "Redstone Cyber Holdings",
+          "category": "CLIENT_IDENTITY",
+          "start": 331,
+          "end": 354,
+          "page": 1,
+          "line": 10
+        },
+        {
+          "text": "900 Congress Avenue, Floor 12",
+          "category": "STREET_ADDRESS",
+          "start": 371,
+          "end": 400,
+          "page": 1,
+          "line": 11
+        },
+        {
+          "text": "mna.lead@ironclad-synth.example",
+          "category": "EMAIL",
+          "start": 426,
+          "end": 457,
+          "page": 1,
+          "line": 12
+        },
+        {
+          "text": "(555) 017-9901",
+          "category": "PHONE",
+          "start": 471,
+          "end": 485,
+          "page": 1,
+          "line": 13
+        },
+        {
+          "text": "$245,000,000",
+          "category": "DEAL_DOLLAR_AMOUNT",
+          "start": 578,
+          "end": 590,
+          "page": 2,
+          "line": 16
+        },
+        {
+          "text": "$12,250,000",
+          "category": "DEAL_DOLLAR_AMOUNT",
+          "start": 647,
+          "end": 658,
+          "page": 2,
+          "line": 17
+        },
+        {
+          "text": "$30,000,000",
+          "category": "DEAL_DOLLAR_AMOUNT",
+          "start": 711,
+          "end": 722,
+          "page": 2,
+          "line": 18
+        },
+        {
+          "text": "071000013",
+          "category": "ROUTING_NUMBER",
+          "start": 758,
+          "end": 767,
+          "page": 2,
+          "line": 19
+        },
+        {
+          "text": "77102938475",
+          "category": "BANK_ACCOUNT",
+          "start": 788,
+          "end": 799,
+          "page": 2,
+          "line": 20
+        },
+        {
+          "text": "903-00-5192",
+          "category": "SSN",
+          "start": 820,
+          "end": 831,
+          "page": 2,
+          "line": 21
+        },
+        {
+          "text": "Privileged Strategy Note: HSR second-request risk is elevated in Midwest overlap markets.",
+          "category": "PRIVILEGE_MARKER",
+          "start": 832,
+          "end": 921,
+          "page": 2,
+          "line": 22
+        },
+        {
+          "text": "July 31, 2026",
+          "category": "DATE",
+          "start": 942,
+          "end": 955,
+          "page": 2,
+          "line": 23
+        }
+      ]
+    },
+    {
+      "filename": "06_ma_term_sheet_carveout_divestiture.docx",
+      "format": "docx",
+      "doc_type": "M&A Carve-Out Term Sheet",
+      "document_id": "06_ma_term_sheet_carveout_divestiture",
+      "doc_sha256": "be67c5c61ad1aa499ee63db517f032057c72c3a652e4a251babb02af2df8064a",
+      "page_count": 2,
+      "ground_truth": [
+        {
+          "text": "PRIVILEGED & CONFIDENTIAL",
+          "category": "PRIVILEGE_MARKER",
+          "start": 85,
+          "end": 110,
+          "page": 1,
+          "line": 3
+        },
+        {
+          "text": "CL-2026-3309",
+          "category": "MATTER_ID",
+          "start": 123,
+          "end": 135,
+          "page": 1,
+          "line": 4
+        },
+        {
+          "text": "July 12, 2026",
+          "category": "DATE",
+          "start": 148,
+          "end": 161,
+          "page": 1,
+          "line": 5
+        },
+        {
+          "text": "Project Orion",
+          "category": "CLIENT_IDENTITY",
+          "start": 173,
+          "end": 186,
+          "page": 1,
+          "line": 6
+        },
+        {
+          "text": "Atlas Logistics Corp.",
+          "category": "CLIENT_IDENTITY",
+          "start": 195,
+          "end": 216,
+          "page": 1,
+          "line": 7
+        },
+        {
+          "text": "Crestline Infrastructure LLC",
+          "category": "CLIENT_IDENTITY",
+          "start": 224,
+          "end": 252,
+          "page": 1,
+          "line": 8
+        },
+        {
+          "text": "61-5520918",
+          "category": "EIN",
+          "start": 268,
+          "end": 278,
+          "page": 1,
+          "line": 9
+        },
+        {
+          "text": "200 Peachtree Street, Suite 2200",
+          "category": "STREET_ADDRESS",
+          "start": 297,
+          "end": 329,
+          "page": 1,
+          "line": 10
+        },
+        {
+          "text": "carveout@crestline-synth.example",
+          "category": "EMAIL",
+          "start": 350,
+          "end": 382,
+          "page": 1,
+          "line": 11
+        },
+        {
+          "text": "555-016-8822",
+          "category": "PHONE",
+          "start": 390,
+          "end": 402,
+          "page": 1,
+          "line": 12
+        },
+        {
+          "text": "$118,500,000",
+          "category": "DEAL_DOLLAR_AMOUNT",
+          "start": 499,
+          "end": 511,
+          "page": 2,
+          "line": 15
+        },
+        {
+          "text": "$9,500,000",
+          "category": "DEAL_DOLLAR_AMOUNT",
+          "start": 574,
+          "end": 584,
+          "page": 2,
+          "line": 16
+        },
+        {
+          "text": "Staffing Waiver: Buyer approves two second-year tax associates on TSA transition drafting without prior sign-off.",
+          "category": "OCG_EXCEPTION",
+          "start": 585,
+          "end": 698,
+          "page": 2,
+          "line": 17
+        },
+        {
+          "text": "2026-10-15",
+          "category": "DATE",
+          "start": 720,
+          "end": 730,
+          "page": 2,
+          "line": 18
+        }
+      ]
+    },
+    {
+      "filename": "07_outside_counsel_guidelines_apex_bank.pdf",
+      "format": "pdf",
+      "doc_type": "Outside Counsel Guidelines",
+      "document_id": "07_outside_counsel_guidelines_apex_bank",
+      "doc_sha256": "5af58cb4239a2bbf5a27fb72f8695abb45b3399fd37db98d7e7fa3338d0618d0",
+      "page_count": 2,
+      "ground_truth": [
+        {
+          "text": "PRIVILEGED & CONFIDENTIAL",
+          "category": "PRIVILEGE_MARKER",
+          "start": 94,
+          "end": 119,
+          "page": 1,
+          "line": 3
+        },
+        {
+          "text": "ENG-2026-1190",
+          "category": "MATTER_ID",
+          "start": 135,
+          "end": 148,
+          "page": 1,
+          "line": 4
+        },
+        {
+          "text": "August 01, 2026",
+          "category": "DATE",
+          "start": 165,
+          "end": 180,
+          "page": 1,
+          "line": 5
+        },
+        {
+          "text": "Apex National Bank",
+          "category": "CLIENT_IDENTITY",
+          "start": 224,
+          "end": 242,
+          "page": 1,
+          "line": 7
+        },
+        {
+          "text": "22-8840192",
+          "category": "EIN",
+          "start": 260,
+          "end": 270,
+          "page": 1,
+          "line": 8
+        },
+        {
+          "text": "55 Water Street, Floor 18",
+          "category": "STREET_ADDRESS",
+          "start": 290,
+          "end": 315,
+          "page": 1,
+          "line": 9
+        },
+        {
+          "text": "legal.ops@apexbank-synth.example",
+          "category": "EMAIL",
+          "start": 340,
+          "end": 372,
+          "page": 1,
+          "line": 10
+        },
+        {
+          "text": "(555) 011-6040",
+          "category": "PHONE",
+          "start": 389,
+          "end": 403,
+          "page": 1,
+          "line": 11
+        },
+        {
+          "text": "$4,200,000",
+          "category": "DEAL_DOLLAR_AMOUNT",
+          "start": 437,
+          "end": 447,
+          "page": 1,
+          "line": 12
+        },
+        {
+          "text": "Rate Freeze Exception: Cyber-incident response partners are exempt from the 2026 rate freeze for 72-hour breach triage.",
+          "category": "OCG_EXCEPTION",
+          "start": 545,
+          "end": 664,
+          "page": 2,
+          "line": 15
+        },
+        {
+          "text": "OCG Exception: Outside counsel may utilize zero-data-retention local GPU redaction tools without cloud telemetry.",
+          "category": "OCG_EXCEPTION",
+          "start": 665,
+          "end": 778,
+          "page": 2,
+          "line": 16
+        },
+        {
+          "text": "026009593",
+          "category": "ROUTING_NUMBER",
+          "start": 802,
+          "end": 811,
+          "page": 2,
+          "line": 17
+        },
+        {
+          "text": "5510298311",
+          "category": "BANK_ACCOUNT",
+          "start": 831,
+          "end": 841,
+          "page": 2,
+          "line": 18
+        },
+        {
+          "text": "2027-01-15",
+          "category": "DATE",
+          "start": 866,
+          "end": 876,
+          "page": 2,
+          "line": 19
+        }
+      ]
+    },
+    {
+      "filename": "08_outside_counsel_guidelines_northstar_health.txt",
+      "format": "txt",
+      "doc_type": "Outside Counsel Guidelines",
+      "document_id": "08_outside_counsel_guidelines_northstar_health",
+      "doc_sha256": "176c352bfabd551195b87e822c431ebca82c36273c7952257a05c3c1b9a0fd45",
+      "page_count": 2,
+      "ground_truth": [
+        {
+          "text": "ATTORNEY-CLIENT PRIVILEGED",
+          "category": "PRIVILEGE_MARKER",
+          "start": 97,
+          "end": 123,
+          "page": 1,
+          "line": 3
+        },
+        {
+          "text": "MTR-2026-2244",
+          "category": "MATTER_ID",
+          "start": 136,
+          "end": 149,
+          "page": 1,
+          "line": 4
+        },
+        {
+          "text": "September 05, 2026",
+          "category": "DATE",
+          "start": 173,
+          "end": 191,
+          "page": 1,
+          "line": 5
+        },
+        {
+          "text": "Northstar Regional Health",
+          "category": "CLIENT_IDENTITY",
+          "start": 214,
+          "end": 239,
+          "page": 1,
+          "line": 7
+        },
+        {
+          "text": "47-3301982",
+          "category": "EIN",
+          "start": 272,
+          "end": 282,
+          "page": 1,
+          "line": 8
+        },
+        {
+          "text": "904-00-8831",
+          "category": "SSN",
+          "start": 307,
+          "end": 318,
+          "page": 1,
+          "line": 9
+        },
+        {
+          "text": "800 Nicollet Mall, Suite 600",
+          "category": "STREET_ADDRESS",
+          "start": 337,
+          "end": 365,
+          "page": 1,
+          "line": 10
+        },
+        {
+          "text": "ebilling@northstar-synth.example",
+          "category": "EMAIL",
+          "start": 383,
+          "end": 415,
+          "page": 1,
+          "line": 11
+        },
+        {
+          "text": "(555) 013-9400",
+          "category": "PHONE",
+          "start": 427,
+          "end": 441,
+          "page": 1,
+          "line": 12
+        },
+        {
+          "text": "$750,000",
+          "category": "DEAL_DOLLAR_AMOUNT",
+          "start": 508,
+          "end": 516,
+          "page": 2,
+          "line": 14
+        },
+        {
+          "text": "Alternative Fee Cap: Fixed quarterly HIPAA advisory fee capped at $185,000 excluding OCR subpoena defense.",
+          "category": "OCG_EXCEPTION",
+          "start": 517,
+          "end": 623,
+          "page": 2,
+          "line": 15
+        },
+        {
+          "text": "OCG Exception: Paralegal privilege-logging time is reimbursable during multi-state CID productions.",
+          "category": "OCG_EXCEPTION",
+          "start": 624,
+          "end": 723,
+          "page": 2,
+          "line": 16
+        },
+        {
+          "text": "12/31/2027",
+          "category": "DATE",
+          "start": 744,
+          "end": 754,
+          "page": 2,
+          "line": 17
+        }
+      ]
+    },
+    {
+      "filename": "09_litigation_hold_privilege_memo.pdf",
+      "format": "pdf",
+      "doc_type": "Litigation Hold & Privilege Memo",
+      "document_id": "09_litigation_hold_privilege_memo",
+      "doc_sha256": "9c5b18fe6e963b03ce649a66ad391423f2d2e8366133d42893762f911d9df50b",
+      "page_count": 2,
+      "ground_truth": [
+        {
+          "text": "ATTORNEY-CLIENT PRIVILEGED & WORK PRODUCT",
+          "category": "PRIVILEGE_MARKER",
+          "start": 100,
+          "end": 141,
+          "page": 1,
+          "line": 3
+        },
+        {
+          "text": "SUBJECT TO FRE 408",
+          "category": "PRIVILEGE_MARKER",
+          "start": 142,
+          "end": 160,
+          "page": 1,
+          "line": 4
+        },
+        {
+          "text": "MTR-2026-6670",
+          "category": "MATTER_ID",
+          "start": 172,
+          "end": 185,
+          "page": 1,
+          "line": 5
+        },
+        {
+          "text": "October 04, 2026",
+          "category": "DATE",
+          "start": 203,
+          "end": 219,
+          "page": 1,
+          "line": 6
+        },
+        {
+          "text": "Silverline Aerospace Corp.",
+          "category": "CLIENT_IDENTITY",
+          "start": 228,
+          "end": 254,
+          "page": 1,
+          "line": 7
+        },
+        {
+          "text": "905-00-2319",
+          "category": "SSN",
+          "start": 270,
+          "end": 281,
+          "page": 1,
+          "line": 8
+        },
+        {
+          "text": "1500 Space Park Drive, Suite 410",
+          "category": "STREET_ADDRESS",
+          "start": 304,
+          "end": 336,
+          "page": 1,
+          "line": 9
+        },
+        {
+          "text": "hold.notice@silverline-synth.example",
+          "category": "EMAIL",
+          "start": 359,
+          "end": 395,
+          "page": 1,
+          "line": 10
+        },
+        {
+          "text": "555-015-1122",
+          "category": "PHONE",
+          "start": 405,
+          "end": 417,
+          "page": 1,
+          "line": 11
+        },
+        {
+          "text": "$18,750,000",
+          "category": "DEAL_DOLLAR_AMOUNT",
+          "start": 526,
+          "end": 537,
+          "page": 2,
+          "line": 14
+        },
+        {
+          "text": "Litigation Reserve Assessment: Outside trial counsel estimates worst-case exposure at $24,000,000 prior to Daubert motions.",
+          "category": "PRIVILEGE_MARKER",
+          "start": 586,
+          "end": 709,
+          "page": 2,
+          "line": 15
+        },
+        {
+          "text": "Counsel Mental Impression: Key witness recollection on supplier tolerance testing remains privileged work product.",
+          "category": "PRIVILEGE_MARKER",
+          "start": 710,
+          "end": 824,
+          "page": 2,
+          "line": 16
+        },
+        {
+          "text": "2026-10-18",
+          "category": "DATE",
+          "start": 856,
+          "end": 866,
+          "page": 2,
+          "line": 17
+        }
+      ]
+    },
+    {
+      "filename": "10_joint_defense_common_interest_agreement.docx",
+      "format": "docx",
+      "doc_type": "Joint Defense Agreement",
+      "document_id": "10_joint_defense_common_interest_agreement",
+      "doc_sha256": "055c69eb526b25bbbfca29ff4ca9352f9e9f3ba49726cbf6e981b32c939bcfc4",
+      "page_count": 2,
+      "ground_truth": [
+        {
+          "text": "COMMON INTEREST PRIVILEGE",
+          "category": "PRIVILEGE_MARKER",
+          "start": 90,
+          "end": 115,
+          "page": 1,
+          "line": 3
+        },
+        {
+          "text": "JOINT DEFENSE PRIVILEGED",
+          "category": "PRIVILEGE_MARKER",
+          "start": 116,
+          "end": 140,
+          "page": 1,
+          "line": 4
+        },
+        {
+          "text": "JDA-2026-9920",
+          "category": "MATTER_ID",
+          "start": 150,
+          "end": 163,
+          "page": 1,
+          "line": 5
+        },
+        {
+          "text": "November 11, 2026",
+          "category": "DATE",
+          "start": 180,
+          "end": 197,
+          "page": 1,
+          "line": 6
+        },
+        {
+          "text": "Beacon Financial Holdings",
+          "category": "CLIENT_IDENTITY",
+          "start": 214,
+          "end": 239,
+          "page": 1,
+          "line": 7
+        },
+        {
+          "text": "Granite Maritime LLC",
+          "category": "CLIENT_IDENTITY",
+          "start": 256,
+          "end": 276,
+          "page": 1,
+          "line": 8
+        },
+        {
+          "text": "19-6620411",
+          "category": "EIN",
+          "start": 297,
+          "end": 307,
+          "page": 1,
+          "line": 9
+        },
+        {
+          "text": "601 Pennsylvania Avenue, Suite 700",
+          "category": "STREET_ADDRESS",
+          "start": 329,
+          "end": 363,
+          "page": 1,
+          "line": 10
+        },
+        {
+          "text": "jda.liaison@beacon-synth.example",
+          "category": "EMAIL",
+          "start": 389,
+          "end": 421,
+          "page": 1,
+          "line": 11
+        },
+        {
+          "text": "(555) 018-7733",
+          "category": "PHONE",
+          "start": 436,
+          "end": 450,
+          "page": 1,
+          "line": 12
+        },
+        {
+          "text": "$1,400,000",
+          "category": "DEAL_DOLLAR_AMOUNT",
+          "start": 563,
+          "end": 573,
+          "page": 2,
+          "line": 15
+        },
+        {
+          "text": "054001204",
+          "category": "ROUTING_NUMBER",
+          "start": 590,
+          "end": 599,
+          "page": 2,
+          "line": 16
+        },
+        {
+          "text": "3309182746",
+          "category": "BANK_ACCOUNT",
+          "start": 624,
+          "end": 634,
+          "page": 2,
+          "line": 17
+        },
+        {
+          "text": "OCG Exception: Joint defense e-discovery hosting vendor invoices shall be split 50/50 outside individual firm caps.",
+          "category": "OCG_EXCEPTION",
+          "start": 635,
+          "end": 750,
+          "page": 2,
+          "line": 18
+        },
+        {
+          "text": "Counsel Mental Impression: Coordination on expert damages rebuttal preserves common-interest privilege across both defenses.",
+          "category": "PRIVILEGE_MARKER",
+          "start": 751,
+          "end": 875,
+          "page": 2,
+          "line": 19
+        },
+        {
+          "text": "2026-12-20",
+          "category": "DATE",
+          "start": 911,
+          "end": 921,
+          "page": 2,
+          "line": 20
+        }
+      ]
+    }
+  ]
+}

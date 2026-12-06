@@ -1,0 +1,31 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment variables & local secrets
+.env
+.env.*
+
+# Runtime outputs & Google Drive checkpoints
+runs/
+checkpoints/
+*.redacted.pdf
+*.redacted.md
+audit_log.jsonl
+review_queue.json
+checkpoint.json

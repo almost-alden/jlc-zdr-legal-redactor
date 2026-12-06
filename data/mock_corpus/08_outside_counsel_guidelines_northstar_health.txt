@@ -1,0 +1,16 @@
+SYNTHETIC TEST DOCUMENT - NO REAL CLIENT DATA
+OUTSIDE COUNSEL GUIDELINES - HEALTHCARE COMPLIANCE
+ATTORNEY-CLIENT PRIVILEGED
+Matter No.: MTR-2026-2244
+Policy Effective Date: September 05, 2026
+
+Client Organization: Northstar Regional Health
+Employer Identification Number: 47-3301982
+Compliance Officer SSN: 904-00-8831
+Corporate Office: 800 Nicollet Mall, Suite 600
+Billing Contact: ebilling@northstar-synth.example
+Telephone: (555) 013-9400SYNTHETIC TEST DOCUMENT - PAGE 2
+Single-Matter Budget Threshold: $750,000
+Alternative Fee Cap: Fixed quarterly HIPAA advisory fee capped at $185,000 excluding OCR subpoena defense.
+OCG Exception: Paralegal privilege-logging time is reimbursable during multi-state CID productions.
+Policy Sunset Date: 12/31/2027
