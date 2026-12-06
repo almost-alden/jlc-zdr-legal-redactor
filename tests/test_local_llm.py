@@ -14,6 +14,7 @@ from src.detectors.local_llm import (
     MockLocalLLMBackend,
     ZDREgressGuard,
     ZDREgressViolationError,
+    _select_bnb_compute_dtype,
     chunk_document,
     compute_prompt_sha256,
     parse_llm_json_output,
@@ -131,3 +132,27 @@ def test_chunk_document_and_mock_llm_offset_alignment(tmp_path: Path) -> None:
     assert EntityCategory.OCG_EXCEPTION in by_cat
     for sp in spans:
         assert doc.full_text[sp.start : sp.end] == sp.text
+
+
+def test_select_bnb_compute_dtype_for_t4_vs_ampere() -> None:
+    class _FakeCuda:
+        def __init__(self, available: bool, bf16: bool) -> None:
+            self._available = available
+            self._bf16 = bf16
+
+        def is_available(self) -> bool:
+            return self._available
+
+        def is_bf16_supported(self) -> bool:
+            return self._bf16
+
+    class _FakeTorch:
+        bfloat16 = "bf16"
+        float16 = "fp16"
+
+        def __init__(self, available: bool, bf16: bool) -> None:
+            self.cuda = _FakeCuda(available, bf16)
+
+    assert _select_bnb_compute_dtype(_FakeTorch(True, True)) == "bf16"
+    assert _select_bnb_compute_dtype(_FakeTorch(True, False)) == "fp16"
+    assert _select_bnb_compute_dtype(_FakeTorch(False, False)) == "fp16"

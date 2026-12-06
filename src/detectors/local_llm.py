@@ -319,6 +319,16 @@ class LocalLLMBackend(Protocol):
         ...
 
 
+def _select_bnb_compute_dtype(torch_mod: Any) -> Any:
+    """Return bfloat16 on Ampere+ GPUs (L4/A100) and float16 on Turing GPUs (T4)."""
+    if (
+        torch_mod.cuda.is_available()
+        and getattr(torch_mod.cuda, "is_bf16_supported", lambda: False)()
+    ):
+        return torch_mod.bfloat16
+    return torch_mod.float16
+
+
 class Transformers4BitBackend:
     """Open-weight local GPU inference backend using Transformers + bitsandbytes NF4 4-bit."""
 
@@ -353,11 +363,12 @@ class Transformers4BitBackend:
                 "Transformers4BitBackend requires torch, transformers, bitsandbytes, and accelerate."
             ) from exc
 
+        compute_dtype = _select_bnb_compute_dtype(torch)
         quant_config = BitsAndBytesConfig(
             load_in_4bit=True,
             bnb_4bit_quant_type="nf4",
             bnb_4bit_use_double_quant=True,
-            bnb_4bit_compute_dtype=torch.bfloat16,
+            bnb_4bit_compute_dtype=compute_dtype,
         )
         self._tokenizer = AutoTokenizer.from_pretrained(
             self.model_id,
@@ -377,6 +388,7 @@ class Transformers4BitBackend:
             if cfg_path.exists():
                 config_hash = hashlib.sha256(cfg_path.read_bytes()).hexdigest()
         self._fingerprint["config_sha256"] = config_hash
+        self._fingerprint["compute_dtype"] = str(compute_dtype)
 
     @property
     def model_fingerprint(self) -> dict[str, Any]:
