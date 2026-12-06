@@ -8,6 +8,9 @@
 
 `jlc-zdr-legal-redactor` is a technical proof-of-work designed for enterprise CIOs, Chief Information Security Officers, and AmLaw legal innovation teams. It demonstrates how sensitive legal matter files (leases, NDAs, M&A term sheets, outside counsel guidelines, litigation holds) can be analyzed, reviewed, and physically redacted **100% locally** on dedicated GPU compute with **zero outbound LLM API telemetry**, deterministic + neural coverage, and an explicit human sign-off gate.
 
+> [!IMPORTANT]
+> **Production & Enterprise ZDR Deployment Boundary:** Consumer Google Colab / Colab Ultra is used here strictly as a reproducible proof-of-work sandbox operating exclusively on **synthetic legal documents** (`data/mock_corpus/`) and **public-domain SEC EDGAR filings** (`EX-10` / `EX-2`). **Privileged or production client matters never run on consumer Colab or public `gradio.live` tunnels.** For production workloads, this exact Python pipeline (`src/`) deploys inside our corporate cloud environment or directly within the client's own private VPC / on-premises GPU infrastructure (e.g., Google Cloud Colab Enterprise / Vertex AI Workbench with VPC Service Controls, AWS EC2/SageMaker in a private VPC, Azure Private GPU VMs, or air-gapped on-prem servers) under an executed enterprise DPA/BAA, corporate SSO/IAM, private storage, and zero public ingress.
+
 ---
 
 ## Executive Guarantees
@@ -134,4 +137,4 @@ Baseline numbers below reflect the verified local CPU/mock execution across the 
 - **Zero External Telemetry**: `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`, `DO_NOT_TRACK=1`, and socket-level blocking via [`ZDREgressGuard`](src/detectors/local_llm.py) prevent accidental cloud LLM calls or Hugging Face phone-home requests during inference.
 - **Zero Raw PII in Audit Logs**: [`AuditSpanRecord`](src/models.py) records `text_sha256` and `text_length`, never plaintext SSNs, client names, or dollar amounts.
 - **Tamper-Evident Chain**: Every JSONL record links `prev_entry_hash` to `entry_hash` (`SHA-256`), verifiable at any time via `verify_audit_log_chain("audit_log.jsonl")`.
-- **Synthetic Test Data Only**: All 10 corpus documents in `data/mock_corpus/` are 100% fictitious (`901-00-xxxx` synthetic SSNs, `555-01xx` phones, `.example` domains).
+- **Synthetic & Public Test Data Only in Sandbox**: All 10 corpus documents in `data/mock_corpus/` are 100% fictitious (`901-00-xxxx` synthetic SSNs, `555-01xx` phones, `.example` domains), and optional stress tests use public SEC EDGAR filings. Production matters run strictly inside our or the client's enterprise-governed corporate cloud VPC / on-prem GPU enclave (with `share=False`).
