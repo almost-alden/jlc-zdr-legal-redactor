@@ -2,7 +2,7 @@
 
 **Zero-Trust, Zero-Data-Retention (ZDR) Legal Document Redaction & Audit Pipeline for Google Colab Ultra**
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_ORG/jlc-zdr-legal-redactor/blob/main/notebooks/01_colab_ultra_zdr_redactor.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/almost-alden/jlc-zdr-legal-redactor/blob/main/notebooks/01_colab_ultra_zdr_redactor.ipynb)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
