@@ -585,7 +585,11 @@ class MotherMayIGate:
         with audit_path.open("a", encoding="utf-8") as handle:
             handle.write(audit_entry.model_dump_json() + "\n")
             handle.flush()
-            os.fsync(handle.fileno())
+            try:
+                os.fsync(handle.fileno())
+            except OSError:
+                # Some FUSE mounts (e.g., Google Drive in Colab) reject fsync; flush already completed.
+                pass
 
         return RedactionResult(
             document_id=doc.document_id,

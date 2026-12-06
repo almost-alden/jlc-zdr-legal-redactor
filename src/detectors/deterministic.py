@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 import re
 from dataclasses import dataclass
 from typing import Any
@@ -248,11 +249,37 @@ class DeterministicDetector:
 
     @staticmethod
     def _init_presidio_engine() -> Any | None:
-        """Lazily initialize Presidio AnalyzerEngine when Presidio + spaCy model are installed."""
+        """Lazily initialize Presidio AnalyzerEngine using locally installed spaCy models only."""
         try:
+            import spacy  # type: ignore[import-not-found]
             from presidio_analyzer import AnalyzerEngine  # type: ignore[import-not-found]
+            from presidio_analyzer.nlp_engine import NlpEngineProvider  # type: ignore[import-not-found]
+        except Exception:
+            return None
 
-            return AnalyzerEngine()
+        # Silence harmless non-English CreditCardRecognizer warnings when running English-only
+        logging.getLogger("presidio-analyzer").setLevel(logging.ERROR)
+
+        selected_model: str | None = None
+        for candidate in ("en_core_web_lg", "en_core_web_md", "en_core_web_sm"):
+            try:
+                if spacy.util.is_package(candidate):
+                    selected_model = candidate
+                    break
+            except Exception:
+                continue
+
+        if selected_model is None:
+            return None
+
+        try:
+            nlp_engine = NlpEngineProvider(
+                nlp_configuration={
+                    "nlp_engine_name": "spacy",
+                    "models": [{"lang_code": "en", "model_name": selected_model}],
+                }
+            ).create_engine()
+            return AnalyzerEngine(nlp_engine=nlp_engine, supported_languages=["en"])
         except Exception:
             return None
 

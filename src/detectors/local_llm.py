@@ -25,7 +25,8 @@ SYSTEM_PROMPT = (
     "- CLIENT_IDENTITY: Named client, counterparty, target, landlord/tenant entity names, or "
     "deal codenames (e.g., 'Project Titan', 'Meridian Holdings LLC').\n"
     "- DEAL_DOLLAR_AMOUNT: Purchase prices, settlement authority, valuations, annual rent, "
-    "retainer caps, or deal consideration.\n"
+    "retainer caps, or deal consideration. MUST contain a currency symbol or numeric value "
+    "(e.g., '$12,500,000'). NEVER assign DEAL_DOLLAR_AMOUNT to project codenames or entity names.\n"
     "- PRIVILEGE_MARKER: Attorney-client privilege notices, work-product legends, FRE 408 "
     "settlement markers, or counsel mental-impression statements.\n"
     "- OCG_EXCEPTION: Outside counsel guideline exceptions, rate-freeze waivers, staffing caps, "
@@ -33,9 +34,14 @@ SYSTEM_PROMPT = (
     "- CONTEXTUAL_SECRET: Confidential deal terms, non-public financial projections, or "
     "proprietary IP/trade-secret descriptors.\n"
     "- PERSON / ORGANIZATION: Named individuals or organizations appearing in sensitive context.\n\n"
-    "Return STRICT JSON ONLY with no surrounding prose:\n"
-    '{"spans": [{"exact_text": "...", "category": "CLIENT_IDENTITY", '
-    '"confidence": 0.85, "risk_level": "HIGH", "rationale": "..."}]}'
+    "Verify that each span's category strictly matches exact_text. "
+    "Return STRICT JSON ONLY with no surrounding prose, following this example:\n"
+    '{"spans": ['
+    '{"exact_text": "Project Solstice", "category": "CLIENT_IDENTITY", '
+    '"confidence": 0.90, "risk_level": "CRITICAL", "rationale": "Confidential M&A deal codename."}, '
+    '{"exact_text": "$12,500,000", "category": "DEAL_DOLLAR_AMOUNT", '
+    '"confidence": 0.92, "risk_level": "HIGH", "rationale": "Material transaction breakup fee."}'
+    "]}"
 )
 
 USER_PROMPT_TEMPLATE = (
@@ -231,6 +237,67 @@ class LLMResponseSchema(BaseModel):
     spans: list[LLMDetectedSpanItem] = Field(default_factory=list)
 
 
+_CURRENCY_AMOUNT_RE = re.compile(
+    r"(?:\d|[$€£¥]|\b(?:USD|EUR|GBP|CAD|million|billion|thousand)\b)",
+    re.IGNORECASE,
+)
+_CODENAME_OR_ENTITY_RE = re.compile(
+    r"(?:\bProject\s+[A-Z][A-Za-z0-9-]*\b|"
+    r"\b(?:LLC|L\.L\.C\.|Inc\.|Corp\.|Corporation|Ltd\.|LLP|L\.P\.|Partners|Holdings|Capital|Bank|Health|BioSciences|Properties)\b)",
+)
+
+
+def _sanitize_llm_span(item: LLMDetectedSpanItem) -> LLMDetectedSpanItem:
+    """Correct obvious category/value mismatches emitted by smaller quantized local LLMs."""
+    text = item.exact_text.strip()
+    rationale = item.rationale.strip()
+
+    if item.category == EntityCategory.DEAL_DOLLAR_AMOUNT and not _CURRENCY_AMOUNT_RE.search(text):
+        if _CODENAME_OR_ENTITY_RE.search(text):
+            note = "[Auto-reclassified from DEAL_DOLLAR_AMOUNT: non-numeric entity]"
+            new_rationale = f"{rationale} {note}".strip() if note not in rationale else rationale
+            return item.model_copy(
+                update={
+                    "category": EntityCategory.CLIENT_IDENTITY,
+                    "confidence": round(min(item.confidence, 0.80), 4),
+                    "rationale": new_rationale,
+                }
+            )
+        note = "[Auto-reclassified from DEAL_DOLLAR_AMOUNT: non-numeric span]"
+        new_rationale = f"{rationale} {note}".strip() if note not in rationale else rationale
+        return item.model_copy(
+            update={
+                "category": EntityCategory.CONTEXTUAL_SECRET,
+                "confidence": round(min(item.confidence, 0.75), 4),
+                "rationale": new_rationale,
+            }
+        )
+
+    if item.category == EntityCategory.SSN and sum(ch.isdigit() for ch in text) != 9:
+        note = "[Auto-reclassified from SSN: non-9-digit span]"
+        new_rationale = f"{rationale} {note}".strip() if note not in rationale else rationale
+        return item.model_copy(
+            update={
+                "category": EntityCategory.CONTEXTUAL_SECRET,
+                "confidence": round(min(item.confidence, 0.70), 4),
+                "rationale": new_rationale,
+            }
+        )
+
+    if item.category == EntityCategory.EMAIL and "@" not in text:
+        note = "[Auto-reclassified from EMAIL: missing '@']"
+        new_rationale = f"{rationale} {note}".strip() if note not in rationale else rationale
+        return item.model_copy(
+            update={
+                "category": EntityCategory.CONTEXTUAL_SECRET,
+                "confidence": round(min(item.confidence, 0.70), 4),
+                "rationale": new_rationale,
+            }
+        )
+
+    return item
+
+
 def parse_llm_json_output(raw_text: str) -> tuple[list[LLMDetectedSpanItem], list[str]]:
     """Parse strict JSON output from a local LLM, tolerating markdown fences and invalid items."""
     warnings: list[str] = []
@@ -258,7 +325,8 @@ def parse_llm_json_output(raw_text: str) -> tuple[list[LLMDetectedSpanItem], lis
     valid_items: list[LLMDetectedSpanItem] = []
     for idx, entry in enumerate(payload["spans"]):
         try:
-            valid_items.append(LLMDetectedSpanItem.model_validate(entry))
+            validated = LLMDetectedSpanItem.model_validate(entry)
+            valid_items.append(_sanitize_llm_span(validated))
         except ValidationError as exc:
             warnings.append(f"Skipped invalid LLM span[{idx}]: {exc.errors()[0].get('msg')}")
     return valid_items, warnings

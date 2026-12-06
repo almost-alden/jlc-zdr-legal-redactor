@@ -156,3 +156,30 @@ def test_select_bnb_compute_dtype_for_t4_vs_ampere() -> None:
     assert _select_bnb_compute_dtype(_FakeTorch(True, True)) == "bf16"
     assert _select_bnb_compute_dtype(_FakeTorch(True, False)) == "fp16"
     assert _select_bnb_compute_dtype(_FakeTorch(False, False)) == "fp16"
+
+
+def test_sanitize_llm_span_reclassifies_mislabeled_categories() -> None:
+    raw_json = (
+        '{"spans": ['
+        '{"exact_text": "Project Helios", "category": "DEAL_DOLLAR_AMOUNT", "confidence": 0.90, "risk_level": "HIGH", "rationale": "Confidential codename, not a dollar amount."},'
+        '{"exact_text": "Proprietary Chiplet Yield Data", "category": "DEAL_DOLLAR_AMOUNT", "confidence": 0.88, "risk_level": "HIGH", "rationale": "Sensitive non-numeric term."},'
+        '{"exact_text": "$18,750,000", "category": "DEAL_DOLLAR_AMOUNT", "confidence": 0.91, "risk_level": "HIGH", "rationale": "Settlement cap."},'
+        '{"exact_text": "$1.5 million", "category": "DEAL_DOLLAR_AMOUNT", "confidence": 0.89, "risk_level": "HIGH", "rationale": "Breakup fee."}'
+        "]}"
+    )
+    items, warnings = parse_llm_json_output(raw_json)
+    assert warnings == []
+    assert len(items) == 4
+
+    assert items[0].exact_text == "Project Helios"
+    assert items[0].category == EntityCategory.CLIENT_IDENTITY
+    assert items[0].confidence <= 0.80
+    assert "Auto-reclassified" in items[0].rationale
+
+    assert items[1].exact_text == "Proprietary Chiplet Yield Data"
+    assert items[1].category == EntityCategory.CONTEXTUAL_SECRET
+    assert items[1].confidence <= 0.75
+
+    assert items[2].category == EntityCategory.DEAL_DOLLAR_AMOUNT
+    assert items[2].confidence == 0.91
+    assert items[3].category == EntityCategory.DEAL_DOLLAR_AMOUNT
